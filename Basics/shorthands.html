@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <a :href="google">Go to Google</a>
+        <hr/>
+        <button @click="alertSomething">Alert Something Me</button>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const google = ref('https://www.google.com');
+                const alertSomething = () => {
+                    alert('Hello, this is an alert!');
+                };
+
+                return {
+                    google,
+                    alertSomething
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        
+        <!-- <div class="element"> This is my element</div> -->
+          <!-- <div v-bind:class="element"> This is my element</div> -->
+           <!-- v-bind:class="{red:redColor,large:!true}" -->
+            <!-- :class="colors" -->
+              <!-- v-on:dblclick="colors.greenClass = false" -->
+           <div 
+           class="element" 
+           :class="
+           [
+           colors.redClass.active ? colors.redClass.name : '', 
+           colors.greenClass.active ? colors.greenClass.name : ''
+           ]
+           "
+           v-on:click="colors.redClass = true"
+           :style="colors.newStyles"
+          
+           > 
+           This is my element
+        </div>
+        <hr/>
+        <div v-on:click="colors.redClass.active = !colors.redClass.active">
+            Activate red
+        </div>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const colors=ref({
+                    redClass:{
+                        name:'red',
+                        active:true
+                    },
+                    greenClass:{
+                        name:'green',
+                        active:true
+                    },
+                    blueClass:{
+                        name:'blue',
+                        active:false
+                    },
+                    newStyles:{
+                        fontSize:'50px',
+                        border:'5px solid green'
+
+                    }
+                });
+
+
+                return {
+                    colors
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+    <style>
+        .element{
+            color:white;
+            background-color: black;
+            padding: 10px;
+            /* border-radius: 5px; */
+        }
+        .blue{
+            background-color: blue;
+        }
+        .green{
+            background-color: green;
+        }
+        .red{
+            background-color: red;
+        }
+        .large{
+            font-size: 40px;
+        }
+    </style>
+</body>
+</html>

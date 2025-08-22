@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Events Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <style>
+            .box{
+                background-color: red;
+                height: 200px;
+                width: 200px;
+            }
+        </style>
+</head>
+<body>
+    <div id="app">
+
+            <h1>{{ name }}</h1>
+            <div v-on:dblclick="updateName" :style="{ cursor: 'pointer', color: 'blue' }">
+                Double Click me !!
+            </div>
+
+            <div v-on:click="updateName" :style="{ cursor: 'pointer', color: 'blue' }">
+               Single Click me !!
+            </div>
+
+            <div class="box" v-on:mousemove="updateCoord" v-on:mouseleave="resetCoord">
+                Hover me
+            </div>
+            <p>x: {{coord.x}}</p>
+            <p>y: {{coord.y}}</p>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const name = ref('Francis');
+                const coord = ref({ x: 0, y: 0 });
+
+                function updateName() {
+                    alert("called")
+                    name.value = 'Steve';
+                }
+
+                function updateCoord(event) {
+
+                    coord.value = {
+                        x: event.clientX,
+                        y: event.clientY
+                    };
+                }
+
+                function resetCoord() {
+                    coord.value = { x: 0, y: 0 };
+                }
+
+                return {
+                   name,
+                   updateName,
+                   coord,
+                   updateCoord,
+                   resetCoord
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+
+        <div>Count :{{ count.number }}</div>
+        <button @click="count.number++">Increment</button>
+
+        <div>Other :{{ count.other }}</div>
+
+        <br />
+        <hr />
+         <br />
+        <input v-model="tempOther" value="" placeholder="Type something" />
+        <button @click="submitOther">Submit</button>
+       
+
+
+    </div>
+    
+    <script>
+        const { createApp, ref, watch , reactive} = Vue;
+
+        createApp({
+            setup() {
+
+                // const count = ref(0);
+
+                // const count = ref({
+                //     number:0,
+                //     other:'Other prop'
+                // });
+
+                const count = reactive({
+                    number:0,
+                    other:'Other prop'
+                })
+
+                const tempOther = ref('');
+
+                function submitOther() {
+                    count.other = tempOther.value;
+                    tempOther.value = ''; // optional: clear input after submit
+                }
+
+
+                // react whenever a change happens
+                // watch(what we are watching ,what should do when a change happens )
+                // for object we should pass count.value or else should only pass count
+                
+                // watch(count.value, (newValue, oldValue) => {
+                //     console.log(`Count changed from ${oldValue.number} to ${newValue.number}`);
+                // });
+
+                // watch(() => count.value.number, (newValue, oldValue) => {
+                //     console.log(`Count changed from ${oldValue.number} to ${newValue.number}`);
+                // });
+
+                //  watch(() => count.number, (newValue, oldValue) => {
+                //     console.log(`Count changed from ${oldValue} to ${newValue}`);
+                // });
+
+                // to watch multiple values
+
+                watch(() => [count.number, count.other], ([newNumber, newOther], [oldNumber, oldOther]) => {
+                    console.log(`Count changed from ${oldNumber} to ${newNumber}`);
+                    console.log(`Other changed from ${oldOther} to ${newOther}`);
+                });
+
+                return {
+                    count,
+                    tempOther,
+                    submitOther
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

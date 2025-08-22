@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- {{value}} -->
+         <p v-if="isVisible">this is visible</p>
+         <p v-else>This is Hidden</p>
+         <button @click="isVisible = !isVisible">Toggle Visibility</button>
+
+         <p v-if="user.age >= user.allowedAge">User {{String(user.name[0]).toUpperCase()+user.name.slice(1)}} is Allowed</p>
+         <p v-else-if="user.name === 'niha'">Welcome back {{String(user.name[0]).toUpperCase()+user.name.slice(1)}}</p>
+         <p v-else>User is not allowed</p>
+
+         <form @submit.prevent="submitForm">
+            <input type="text" v-model="user.name" placeholder="Enter Name">
+            <input type="number" v-model="user.age" placeholder="Enter Age">
+            <input type="number" v-model="user.allowedAge" placeholder="Enter Allowed Age">
+            <input type="submit" value="Submit">
+         </form>
+
+         <p v-show="!true">Show it</p>
+          <p v-show="!false">Dont Show it</p> <!-- show does not remove the element instead hides the display as none -->
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const isVisible = ref(true);
+                const user = ref({
+                    name:"niha",
+                    age:22,
+                    allowedAge:18
+                })
+
+                const submitForm = () => {
+                    alert("function is triggered");
+                    // user.value.name = user.value.name.trim();
+                    // user.value.age = Number(user.value.age);
+                    // user.value.allowedAge = Number(user.value.allowedAge);
+                }
+
+                return {
+                    isVisible,
+                    user,
+                    submitForm
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        
+        <input v-model="data.user" />
+        <button @click="toggleActive">Other Actions</button>
+        <hr />
+        <div>
+            Message: {{message()}}
+        </div>
+        <div>
+            Active: {{isActive()}}
+        </div>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const data = ref({
+                    user:'',
+                    active:''
+                });
+
+                // function message(){
+                //     console.log("Message is triggered");
+                //     return data.value.user ==='Francis' ?'Welcome Francis!' : 'Hello User!';
+                // }
+                
+                const message = computed(()=> {
+                    console.log("Message is triggered");
+                    return data.value.user ==='Francis' ?'Welcome Francis!' : 'Hello User!';
+                })
+
+                function isActive(){
+                    console.log("isActive is triggered");
+                    data.value.active = data.value.active ? 'Active' : 'Inactive';
+                    return data.value.active;
+                }
+
+                function toggleActive(){
+                    console.log("toggleActive is triggered");
+                    data.value.active = data.value.active ? false :true;
+                }
+
+                return {
+                   data,
+                   message,
+                   isActive,
+                   toggleActive
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

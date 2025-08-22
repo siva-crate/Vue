@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Conditional Rendering</title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        
+        <form>
+
+            <label>Name: </label>
+            <input type ="text" />
+            <hr>
+
+            <label>LastName: </label>
+            <input type ="text" />
+            <hr>
+
+            <button type ="submit">Submit</button>
+
+            <!-- <input v-model="formData.name" /> -->
+
+        </form>
+
+        <br />
+        <br />
+
+        <!-- Using v-model -->
+
+         <form @submit.prevent="formHandler">
+
+            <label>Name: </label>
+            <input type ="text" v-model.trim="formData.name" />
+            <hr>
+
+            <label>LastName: </label>
+            <input type ="text" v-model="formData.lastname" />
+            <hr>
+
+            <label>Age: </label>
+            <input type ="text" v-model.number="formData.age" />
+            <hr>
+
+            <input type ="checkbox" id ="checkbox" v-model="formData.checked" />
+            <label>{{formData.checked ? 'Checked' : 'Not Checked'}}</label>
+
+            <button type ="submit">Submit</button>
+
+            <!-- <input v-model="formData.name" /> -->
+
+        </form>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+                const formData = ref({
+                    name:'',
+                    lastname:'',
+                    age:0,
+                    checked:false
+                })
+
+                const formHandler = () => {
+                    alert(`Name: ${formData.value.name}, LastName: ${formData.value.lastname}`);
+                    // You can also process the form data here
+                    // For example, send it to a server or validate it
+                }
+                
+
+                return {
+                    formData,
+                    formHandler
+                };
+
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>

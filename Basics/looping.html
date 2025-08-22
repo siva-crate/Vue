@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Project Looping </title>
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <div id="app">
+      <ul>
+        <li v-for ="(name,index) in names" :key="index">{{name}} : {{index+1}}</li>
+      </ul>
+      <hr/>
+      <ul>
+        <!-- <li v-for ="[car,index] in cars" :key="index"> -->
+            <li v-for ="(car,index) in cars" :key="index">{{car.brand}} - {{car.color}} : {{index+1}}</li>
+        <!-- </li> -->
+      </ul>
+      <hr/>
+
+      <ul>
+        <li v-for ="(value,key,index) in user" :key="key">{{key}}: {{value}} (Index: {{index}})</li>
+      </ul>
+
+    </div>
+    
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+
+               const names = ref(["shiva", "niha", "kim", "amar"]);
+               const cars = ref([
+                {brand: 'Ferrari', color:'Red'},
+                {brand: 'Lamborghini', color:'Yellow'},
+                {brand: 'Porsche', color:'Blue'}
+               ]);
+
+               const user = {
+                name: "John Doe",
+                age: 30,
+                email: "john.doe@example.com"
+               }
+
+                return {
+                    names,
+                    cars    ,
+                    user
+                };
+
+            }
+        }).mount("#app");
+    </script>
+</body>
+</html>
