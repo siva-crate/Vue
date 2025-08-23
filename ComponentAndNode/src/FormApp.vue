@@ -1,9 +1,9 @@
 <template>
     <form>
         <div>
-            FORMS
-
-            <Form />
+            <!-- FORMS -->
+            <Validate />
+            <!-- <Form /> -->
         </div>
     </form>
 
@@ -11,9 +11,10 @@
 
 <script setup>
     import { reactive } from 'vue';
-    import Form from '@/Forms/contact/index.vue';
+    // import Form from '@/Forms/contact/index.vue';
 
-    
+    import Validate from '@/components/validate/index.vue';
+
 </script>
 
 <style>

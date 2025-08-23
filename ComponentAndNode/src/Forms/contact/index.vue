@@ -1,5 +1,5 @@
 <template>
-    <form action="">
+    <form @submit="checkForm">
         <div class="row">
         <div class="col-xl-12">
             <h1>Contact us</h1>
@@ -29,20 +29,41 @@
             <h5>Want more spam ? </h5>
             <div class="form-check">
 
-                <input type="checkbox" class="form-check-input" id="newsletter" value ="Newsletter"  />
+                <input type="checkbox" class="form-check-input" id="newsletter" v-model="form.extras.newsletter" />
                 <label class="form-check-label" for="newsletter">Newsletter</label>
             </div>
             <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="promotions" value ="Promotions"  />
-                <label class="form-check-label" for="newsletter">Promotions</label>
+                <input type="checkbox" class="form-check-input" id="promotions" v-model="form.extras.promotions" />
+                <label class="form-check-label" for="promotions">Promotions</label>
             </div>
+
+             <!-- Radios -->
+    <div>
+      <label>
+        <input type="radio" value="human" v-model="form.gender" />
+        Human
+      </label>
+      <label>
+        <input type="radio" value="alien" v-model="form.gender" />
+        Alien
+      </label>
+    </div>
+
         </div>
 
-        <button class="btn btn-primary" @click.prevent="submitForm" type="submit">Submit</button>
+        <button class="btn btn-primary"  type="submit">Submit</button> <!-- @click.prevent="submitForm"-->
           
   
         </div>
 </div>
+
+        <!-- Error Display -->
+    <div v-if="errors.length">
+      <p>⚠️ Oops! Fix these errors:</p>
+      <ul>
+        <li v-for="error in errors" :key="error">{{ error }}</li>
+      </ul>
+    </div>
         
     </form>
 
@@ -51,15 +72,31 @@
 <script setup>
     import { reactive } from 'vue';
 
-    const form = reactive({
+    const actualObject={
         name: '',
         email: '',
         subject: '',
         message: ''
+    }
+
+    const form = reactive({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        extras:  { newsletter: false, promotions: false }, // []
+        gender: ''
     });
+
+    const errors = reactive([]);
 
     const submitForm = () => {
         console.log(form);
+
+        actualObject.name = form.name;
+        actualObject.email = form.email;
+        actualObject.subject = form.subject;
+        actualObject.message = form.message;
 
         // Reset form
         form.name = '';
@@ -67,4 +104,24 @@
         form.subject = '';
         form.message = '';
     }
+
+    const checkForm = (e) => {
+  e.preventDefault();
+
+  // Clear old errors
+  errors.splice(0);
+
+  // Validation rules
+  if (!form.name) {
+    errors.push("Name is required");
+  }
+  if (!form.email) {
+    errors.push("Email is required");
+  }
+
+  // If no errors, proceed
+  if (errors.length === 0) {
+    submitForm();
+  }
+};
 </script>

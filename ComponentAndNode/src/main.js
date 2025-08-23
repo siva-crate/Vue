@@ -10,6 +10,10 @@ import Header from "./components/header_footer/header.vue";
 
 import FormApp from "./FormApp.vue";
 
+import TransitionApp from "./TransitionApp.vue";
+
+
+
 // const app = createApp(App);
 
 // const app = createApp(LifeApp); // create the app instance with the main component
@@ -21,7 +25,9 @@ import FormApp from "./FormApp.vue";
 
 // const app = createApp(Directive);
 
-const app = createApp(FormApp);
+// const app = createApp(FormApp);
+
+const app = createApp(TransitionApp);
 
 // app.directive("awesome", {
 
